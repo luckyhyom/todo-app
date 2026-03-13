@@ -13,34 +13,34 @@
 
 ## v2
 
-### Phase 5: TypeScript 전환
+### Phase 5: TypeScript 전환 ✅
 15. 프로젝트 TypeScript 설정 (tsconfig, vite config)
 16. 기존 .jsx → .tsx 전환 (App, 컴포넌트, 테스트)
 17. Todo 타입 정의 및 적용
 
-### Phase 6: 기능 확장 — 할 일 수정
+### Phase 6: 기능 확장 — 할 일 수정 ✅
 18. TodoItem 인라인 편집 기능
 19. 편집 관련 테스트 추가
 
-### Phase 7: 기능 확장 — 우선순위
+### Phase 7: 기능 확장 — 우선순위 ✅
 20. Todo에 priority 필드 추가 (high/medium/low)
 21. 우선순위 선택 UI
 22. 우선순위별 시각적 구분
 23. 우선순위 관련 테스트
 
-### Phase 8: 기능 확장 — 마감일
+### Phase 8: 기능 확장 — 마감일 ✅
 24. Todo에 dueDate 필드 추가
 25. 날짜 선택 UI
 26. 마감 임박/초과 시각적 표시
 27. 마감일 관련 테스트
 
-### Phase 9: 기능 확장 — 카테고리/태그
+### Phase 9: 기능 확장 — 카테고리/태그 ✅
 28. 태그 모델 및 UI 추가
 29. 태그별 필터링
 30. 태그 관련 테스트
 
-### Phase 10: 기능 확장 — 드래그 앤 드롭
-31. dnd-kit 또는 유사 라이브러리 도입
+### Phase 10: 기능 확장 — 드래그 앤 드롭 ✅
+31. @dnd-kit 라이브러리 도입
 32. TodoList 드래그 정렬 구현
 33. 정렬 순서 localStorage 저장
 34. DnD 관련 테스트
