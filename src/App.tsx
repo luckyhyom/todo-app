@@ -7,8 +7,21 @@ import './App.css'
 
 function App() {
   const [todos, setTodos] = useState<Todo[]>(() => {
-    const saved = localStorage.getItem('todos')
-    return saved ? JSON.parse(saved) : []
+    try {
+      const saved = localStorage.getItem('todos')
+      if (!saved) return []
+      const parsed = JSON.parse(saved)
+      return parsed.map((t: Partial<Todo> & { id: number; text: string }) => ({
+        id: t.id,
+        text: t.text,
+        completed: t.completed ?? false,
+        priority: t.priority ?? 'medium',
+        dueDate: t.dueDate ?? null,
+        tags: t.tags ?? [],
+      }))
+    } catch {
+      return []
+    }
   })
 
   useEffect(() => {
