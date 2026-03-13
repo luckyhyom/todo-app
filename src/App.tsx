@@ -40,6 +40,18 @@ function App() {
     )
   }
 
+  const reorderTodos = (activeId: number, overId: number) => {
+    setTodos((prev) => {
+      const oldIndex = prev.findIndex((t) => t.id === activeId)
+      const newIndex = prev.findIndex((t) => t.id === overId)
+      if (oldIndex === -1 || newIndex === -1) return prev
+      const updated = [...prev]
+      const [moved] = updated.splice(oldIndex, 1)
+      updated.splice(newIndex, 0, moved)
+      return updated
+    })
+  }
+
   const [filter, setFilter] = useState<FilterType>('all')
 
   const filteredTodos = todos.filter((todo) => {
@@ -53,7 +65,7 @@ function App() {
       <h1>Todo</h1>
       <TodoInput onAdd={addTodo} />
       <TodoFilter filter={filter} onFilterChange={setFilter} />
-      <TodoList todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} onEdit={editTodo} />
+      <TodoList todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} onEdit={editTodo} onReorder={reorderTodos} />
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { useState, FormEvent } from 'react'
+import type { SyntheticListenerMap } from '@dnd-kit/core/dist/hooks/utilities'
 import type { Todo, Priority } from '../types'
 
 interface TodoItemProps {
@@ -6,6 +7,7 @@ interface TodoItemProps {
   onToggle: (id: number) => void
   onDelete: (id: number) => void
   onEdit: (id: number, updates: Partial<Omit<Todo, 'id'>>) => void
+  dragListeners?: SyntheticListenerMap
 }
 
 const priorityLabels: Record<Priority, string> = {
@@ -26,7 +28,7 @@ function getDueDateStatus(dueDate: string | null): 'overdue' | 'soon' | 'normal'
   return 'normal'
 }
 
-function TodoItem({ todo, onToggle, onDelete, onEdit }: TodoItemProps) {
+function TodoItem({ todo, onToggle, onDelete, onEdit, dragListeners }: TodoItemProps) {
   const [editing, setEditing] = useState(false)
   const [editText, setEditText] = useState(todo.text)
   const [tagInput, setTagInput] = useState('')
@@ -126,6 +128,7 @@ function TodoItem({ todo, onToggle, onDelete, onEdit }: TodoItemProps) {
             </div>
           </div>
           <div className="todo-actions">
+            <button className="drag-handle" {...dragListeners}>&#9776;</button>
             <button className="edit-btn" onClick={() => setEditing(true)}>수정</button>
             <button className="delete-btn" onClick={() => onDelete(todo.id)}>삭제</button>
           </div>

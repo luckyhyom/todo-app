@@ -181,11 +181,27 @@
   width: 80px;
 }
 
+/* Drag handle */
+.drag-handle {
+  background: none;
+  border: none;
+  cursor: grab;
+  font-size: 1rem;
+  color: #aaa;
+  padding: 0 0.25rem;
+  touch-action: none;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
 /* Actions */
 .todo-actions {
   display: flex;
   gap: 0.25rem;
   flex-shrink: 0;
+  align-items: center;
 }
 
 .edit-btn {
