@@ -1,83 +1,83 @@
 # Project: Todo App
 
-## 개요
-React + Vite + TypeScript 기반 Todo 앱 프로젝트.
+## Overview
+A Todo app built with React + Vite + TypeScript.
 
-## 에이전트 작업 규칙
+## Agent Rules
 
-### 작업 시작 전 필수 확인
-1. **PLAN.md**를 먼저 읽어서 전체 구현 계획과 현재 단계를 파악한다.
-2. **PROGRESS.md**를 읽어서 어디까지 완료되었는지, 다음에 무엇을 해야 하는지 확인한다.
-3. 두 파일의 내용을 기반으로 작업을 시작한다.
+### Before Starting Work
+1. Read **PLAN.md** to understand the overall implementation plan and current phase.
+2. Read **PROGRESS.md** to see what has been completed and what comes next.
+3. Start work based on the contents of both files.
 
-### 커밋 규칙
-- **최소 단위 커밋**: 하나의 기능 또는 하나의 변경 단위로 커밋한다.
-- 커밋 메시지는 한국어로 작성하되, conventional commit 형식을 따른다.
-  - 예: `feat: 할 일 추가 기능 구현`, `fix: 완료 토글 버그 수정`
-- **커밋 후 반드시 PROGRESS.md를 업데이트하고 함께 커밋한다.**
+### Commit Rules
+- **Atomic commits**: One feature or one change unit per commit.
+- Commit messages in Korean, following conventional commit format.
+  - e.g. `feat: 할 일 추가 기능 구현`, `fix: 완료 토글 버그 수정`
+- **Always update PROGRESS.md after each commit.**
 
-### PLAN.md 관리
-- 전체 구현 계획을 담는다.
-- 각 단계별 목표와 세부 작업을 정의한다.
-- 계획이 변경되면 PLAN.md를 업데이트한다.
-- Phase가 완료되면 ✅ 표시를 추가한다.
+### PLAN.md Management
+- Contains the full implementation plan.
+- Defines goals and subtasks for each phase.
+- Update PLAN.md when the plan changes.
+- Mark completed phases with ✅.
 
-### PROGRESS.md 관리
-- 완료된 작업에 ✅를 표시한다.
-- 현재 진행 중인 작업에 🔄를 표시한다.
-- 미완료 작업에 ⬜를 표시한다.
-- 작업 완료 시 날짜를 기록한다.
-- **매 커밋 시 PROGRESS.md를 반드시 업데이트한다.**
+### PROGRESS.md Management
+- Mark completed tasks with ✅.
+- Mark in-progress tasks with 🔄.
+- Mark pending tasks with ⬜.
+- Record the date when a task is completed.
+- **PROGRESS.md must be updated with every commit.**
 
-### 테크니컬 리포트 (docs/technical-reports/)
-- 버그 수정, 장애 대응 등 이슈 해결 시 리포트를 작성한다.
-- `TEMPLATE.md`의 포맷을 따른다.
-- 파일명: `TR-{번호}-{간단한-설명}.md` (예: `TR-001-blank-screen-after-v2-migration.md`)
-- 번호는 순차 증가한다.
-- 리포트에는 증상, 원인 분석, 해결 방법, 배운 점을 반드시 포함한다.
+### Technical Reports (docs/technical-reports/)
+- Write a report when resolving bugs, incidents, or significant issues.
+- Follow the format in `TEMPLATE.md`.
+- File naming: `TR-{number}-{short-description}.md` (e.g. `TR-001-blank-screen-after-v2-migration.md`)
+- Numbers are sequential.
+- Reports must include: summary, symptoms, root cause analysis, resolution, lessons learned, and timeline.
 
-## 기술 스택
+## Tech Stack
 - React 19
 - Vite 8
 - TypeScript
-- Vitest + React Testing Library (단위 테스트)
-- @dnd-kit (드래그 앤 드롭)
+- Vitest + React Testing Library (unit tests)
+- @dnd-kit (drag & drop)
 
 ## Node.js
-- Node 20 이상 필요 (.nvmrc 참고)
-- `source ~/.nvm/nvm.sh && nvm use 24` 로 전환
+- Requires Node 20+ (see .nvmrc)
+- Switch with `source ~/.nvm/nvm.sh && nvm use 24`
 
-## 프로젝트 구조
+## Project Structure
 ```
 todo-app/
 ├── src/
-│   ├── types.ts              # Todo, FilterType, Priority 타입 정의
-│   ├── App.tsx               # 메인 앱 컴포넌트
-│   ├── App.css               # 앱 스타일
-│   ├── App.test.tsx           # App 통합 테스트
-│   ├── main.tsx              # 엔트리 포인트
-│   ├── index.css             # 글로벌 스타일
+│   ├── types.ts              # Todo, FilterType, Priority type definitions
+│   ├── App.tsx               # Main app component
+│   ├── App.css               # App styles
+│   ├── App.test.tsx          # App integration tests
+│   ├── main.tsx              # Entry point
+│   ├── index.css             # Global styles
 │   ├── test/
-│   │   └── setup.ts          # Vitest 테스트 설정
+│   │   └── setup.ts          # Vitest test setup
 │   └── components/
-│       ├── TodoInput.tsx      # 할 일 입력 (텍스트 + 우선순위 + 마감일)
-│       ├── TodoItem.tsx       # 할 일 항목 (편집, 태그, 드래그)
-│       ├── TodoList.tsx       # 할 일 목록 (DnD 컨테이너)
-│       ├── TodoFilter.tsx     # 필터 (전체/미완료/완료)
-│       ├── SortableTodoItem.tsx # DnD 래퍼
-│       └── *.test.tsx         # 컴포넌트 단위 테스트
+│       ├── TodoInput.tsx      # Todo input (text + priority + due date)
+│       ├── TodoItem.tsx       # Todo item (edit, tags, drag)
+│       ├── TodoList.tsx       # Todo list (DnD container)
+│       ├── TodoFilter.tsx     # Filter (all/active/completed)
+│       ├── SortableTodoItem.tsx # DnD wrapper
+│       └── *.test.tsx         # Component unit tests
 ├── docs/
-│   └── technical-reports/    # 이슈 해결 리포트
+│   └── technical-reports/    # Issue resolution reports
 │       ├── TEMPLATE.md
 │       └── TR-001-*.md
-├── CLAUDE.md                 # 이 파일
-├── PLAN.md                   # 구현 계획
-└── PROGRESS.md               # 진행 상황
+├── CLAUDE.md                 # This file
+├── PLAN.md                   # Implementation plan
+└── PROGRESS.md               # Progress tracking
 ```
 
-## 테스트 실행
+## Running Tests
 ```bash
 source ~/.nvm/nvm.sh && nvm use 24
-npx vitest run          # 단위 테스트
-npm run test:e2e        # E2E (Playwright, 아직 미구현)
+npx vitest run          # Unit tests
+npm run test:e2e        # E2E (Playwright, not yet implemented)
 ```

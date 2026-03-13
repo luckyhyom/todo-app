@@ -1,67 +1,72 @@
 # Todo App
 
-React + Vite 기반의 할 일 관리 앱입니다.
+A task management app built with React + Vite + TypeScript.
 
-## 요구 사항
+## Requirements
 
-- Node.js 20 이상 (`.nvmrc` 참고)
+- Node.js 20+ (see `.nvmrc`)
 
-nvm을 사용하는 경우:
+If using nvm:
 
 ```bash
 nvm use
 ```
 
-## 설치
+## Installation
 
 ```bash
 npm install
 ```
 
-## 앱 실행
+## Running the App
 
-### 개발 서버
+### Development Server
 
 ```bash
 npm run dev
 ```
 
-브라우저에서 `http://localhost:5173`으로 접속합니다.
+Open `http://localhost:5173` in your browser.
 
-### 프로덕션 빌드
+### Production Build
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## 테스트
+## Testing
 
-### 단위 테스트 (Vitest + React Testing Library)
+### Unit Tests (Vitest + React Testing Library)
 
 ```bash
-# 한 번 실행
+# Single run
 npm test
 
-# watch 모드 (파일 변경 시 자동 재실행)
+# Watch mode (auto re-run on file changes)
 npm run test:watch
 ```
 
-### E2E 테스트 (Playwright)
+### E2E Tests (Playwright)
 
 ```bash
 npm run test:e2e
 ```
 
-## 린트
+## Linting
 
 ```bash
 npm run lint
 ```
 
-## 주요 기능
+## Features
 
-- 할 일 추가 / 삭제
-- 완료 / 미완료 토글
-- 필터링 (전체 / 미완료 / 완료)
-- localStorage를 통한 데이터 영속성
+- Add / delete todos
+- Complete / incomplete toggle
+- Inline editing
+- Priority levels (high / medium / low)
+- Due dates with overdue/soon indicators
+- Tags
+- Drag & drop reordering
+- Filter (all / active / completed)
+- Data persistence via localStorage

@@ -1,26 +1,78 @@
-# [TR-000] 제목
+# [TR-000] Title
 
-## 요약
-한 줄로 무엇이 문제였고 어떻게 해결했는지.
+> Based on Google SRE Postmortem, PagerDuty Incident Response, and Atlassian templates.
 
-## 증상
-- 사용자에게 어떻게 보였는가 (스크린샷, 에러 메시지 등)
+## Metadata
 
-## 원인 분석
-- 왜 발생했는가
-- 관련 코드 경로 (파일:라인)
-- 근본 원인 (root cause)
+| Field        | Value                |
+|--------------|----------------------|
+| **Date**     | YYYY-MM-DD           |
+| **Severity** | SEV-1 / SEV-2 / SEV-3 / SEV-4 |
+| **Status**   | Draft / In Review / Complete |
+| **Author**   |                      |
+| **Commit**   |                      |
 
-## 해결 방법
-- 어떻게 수정했는가
-- 변경된 파일과 핵심 diff
+## Executive Summary
+2-4 sentences: What happened? How long? What was the impact? What was the root cause?
 
-## 배운 점
-- 이 이슈에서 얻은 교훈
-- 앞으로 같은 문제를 예방하려면
+## Impact
+- **User-facing impact**: What did users experience?
+- **Scope**: How many users / which features were affected?
+- **Duration**: How long did the impact last?
 
-## 관련 커밋
-- `커밋해시` — 커밋 메시지
+## Timeline
+| Time | Event |
+|------|-------|
+| HH:MM | Triggering event occurred |
+| HH:MM | Issue detected |
+| HH:MM | Investigation started |
+| HH:MM | Root cause identified |
+| HH:MM | Fix deployed |
+| HH:MM | Service restored |
 
-## 태그
-`카테고리` `키워드`
+## Root Cause Analysis
+Detailed technical explanation of *why* the issue occurred.
+
+### Trigger
+The specific event or change that initiated the issue.
+
+### Root Cause
+The systemic/underlying reason the trigger led to a failure.
+Use the "5 Whys" technique when applicable:
+1. Why? → ...
+2. Why? → ...
+3. Why? → ...
+
+### Relevant Code
+```
+file:line — description
+```
+
+## Detection
+- How was the issue detected? (automated alert / manual testing / user report)
+- Time to detect (TTD): elapsed time from trigger to detection
+- Were the right signals in place?
+
+## Resolution
+- What was done to fix the issue?
+- Key code changes (with diff or description)
+
+## Lessons Learned
+
+### What went well
+- Things that reduced severity or sped up response.
+
+### What went wrong
+- Things that increased severity or slowed response.
+
+### Where we got lucky
+- Things that could have made it worse but didn't.
+
+## Action Items
+
+| Action | Type | Priority | Owner | Status |
+|--------|------|----------|-------|--------|
+| Description | Prevent/Detect/Mitigate | P0-P3 | Name | Done/TODO |
+
+## Tags
+`tag1` `tag2` `tag3`

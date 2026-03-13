@@ -1,71 +1,103 @@
-# [TR-001] v2 기능 추가 후 앱 화면 빈 화면 표시
+# [TR-001] Blank Screen After v2 Feature Migration
 
-## 요약
-Todo 타입에 새 필드(priority, dueDate, tags)를 추가했지만, localStorage에 남아있는 v1 형식 데이터를 마이그레이션하지 않아 런타임 에러로 화면이 렌더링되지 않았다.
+## Metadata
 
-## 증상
-- 브라우저에서 앱 접속 시 완전한 빈 화면 (white screen)
-- 빌드와 단위 테스트는 정상 통과
-- 브라우저 콘솔에 `Cannot read properties of undefined (reading 'length')` 류의 에러 발생
+| Field        | Value                |
+|--------------|----------------------|
+| **Date**     | 2026-03-14           |
+| **Severity** | SEV-2 (App completely unusable) |
+| **Status**   | Complete             |
+| **Author**   | Claude               |
+| **Commit**   | `48ffdc4`            |
 
-## 원인 분석
+## Executive Summary
+After adding new fields (priority, dueDate, tags) to the Todo type in v2, the app rendered a blank white screen for any user who had pre-existing v1 data in localStorage. The root cause was a missing data migration — v1 Todo objects lacked the new fields, causing runtime TypeError when the UI tried to access `undefined.length`. A secondary issue was leftover Vite template styles in `index.css` that distorted the layout.
 
-### 1차 원인: localStorage 데이터 스키마 불일치
-- v1에서 저장된 Todo 객체: `{ id, text, completed }`
-- v2에서 기대하는 Todo 객체: `{ id, text, completed, priority, dueDate, tags }`
-- `TodoItem.tsx`에서 `todo.tags.length`, `todo.tags.includes()` 등 호출 시 `tags`가 `undefined`이므로 런타임 에러 발생
+## Impact
+- **User-facing impact**: Complete blank screen — app was entirely unusable.
+- **Scope**: All users who had used the app before the v2 update (any data in localStorage).
+- **Duration**: From the v2 deploy until the fix was applied.
 
-```typescript
-// src/components/TodoItem.tsx — 에러 발생 지점
-{todo.tags.length > 0 && (  // tags가 undefined → TypeError
+## Timeline
+| Time | Event |
+|------|-------|
+| — | v2 features committed: priority, dueDate, tags fields added to Todo type |
+| — | Unit tests passed (29/29) — tests use fresh data, so the migration gap was invisible |
+| — | User reported blank screen |
+| — | Investigation: build succeeded, tests passed, suspected runtime issue |
+| — | Root cause identified: localStorage v1 data missing new fields → TypeError |
+| — | Secondary cause found: `index.css` Vite template styles interfering with layout |
+| — | Fix deployed: migration logic + CSS cleanup (commit `48ffdc4`) |
+
+## Root Cause Analysis
+
+### Trigger
+The Todo interface was extended with three new required fields (`priority`, `dueDate`, `tags`) in a single commit alongside the UI code that accessed them.
+
+### Root Cause
+**No data migration layer** existed between localStorage and the application state. When the app loaded v1-format data (`{ id, text, completed }`), these objects were passed directly to components that assumed the v2 shape.
+
+#### 5 Whys
+1. **Why did the screen go blank?** → React threw a runtime error during render, causing the entire component tree to unmount.
+2. **Why was there a runtime error?** → `TodoItem` accessed `todo.tags.length` but `tags` was `undefined`.
+3. **Why was `tags` undefined?** → The Todo object came from localStorage and was saved before the `tags` field existed.
+4. **Why wasn't the old data converted?** → No migration logic was implemented when the schema changed.
+5. **Why wasn't this caught by tests?** → Unit tests always create fresh Todo objects with all fields; no test simulated loading legacy data.
+
+### Relevant Code
+```
+src/components/TodoItem.tsx:97 — {todo.tags.length > 0 && ...}   // tags was undefined
+src/App.tsx:9-11 — useState(() => JSON.parse(localStorage))       // no migration
+src/index.css:57-67 — #root { width: 1126px; display: flex; ... } // Vite template leftover
 ```
 
-- **근본 원인**: 타입 정의(types.ts)를 변경할 때 기존 저장 데이터의 마이그레이션을 고려하지 않았다.
+## Detection
+- **How detected**: User manually reported blank screen.
+- **TTD**: Not immediately caught — build and unit tests all passed.
+- **Signals in place**: None. No error boundary, no localStorage schema validation, no smoke test with legacy data.
 
-### 2차 원인: index.css 잔여 스타일
-- Vite 템플릿의 `index.css`가 `#root { width: 1126px }`, `display: flex` 등을 설정
-- Todo 앱의 `App.css`와 충돌하여 레이아웃 이상 발생
+## Resolution
 
-## 해결 방법
-
-### localStorage 마이그레이션 (src/App.tsx)
+### 1. localStorage Migration (src/App.tsx)
+Added a migration layer that supplies default values for any missing fields:
 ```typescript
-// Before
-const [todos, setTodos] = useState<Todo[]>(() => {
-  const saved = localStorage.getItem('todos')
-  return saved ? JSON.parse(saved) : []
-})
-
-// After — 기본값을 채워넣는 마이그레이션 로직 추가
-const [todos, setTodos] = useState<Todo[]>(() => {
-  try {
-    const saved = localStorage.getItem('todos')
-    if (!saved) return []
-    const parsed = JSON.parse(saved)
-    return parsed.map((t) => ({
-      id: t.id,
-      text: t.text,
-      completed: t.completed ?? false,
-      priority: t.priority ?? 'medium',
-      dueDate: t.dueDate ?? null,
-      tags: t.tags ?? [],
-    }))
-  } catch {
-    return []
-  }
-})
+return parsed.map((t) => ({
+  id: t.id,
+  text: t.text,
+  completed: t.completed ?? false,
+  priority: t.priority ?? 'medium',
+  dueDate: t.dueDate ?? null,
+  tags: t.tags ?? [],
+}))
 ```
+Also wrapped in `try/catch` so corrupted JSON doesn't crash the app.
 
-### index.css 정리
-Vite 템플릿 기본 스타일을 제거하고 최소한의 리셋 스타일만 유지.
+### 2. index.css Cleanup
+Removed Vite template boilerplate styles (`#root { width: 1126px }`, etc.) and replaced with minimal resets.
 
-## 배운 점
-1. **데이터 스키마 변경 시 마이그레이션은 필수**: 타입에 필드를 추가할 때, 기존에 저장된 데이터를 어떻게 처리할지 반드시 함께 고려해야 한다.
-2. **빌드/테스트 통과 ≠ 정상 동작**: 단위 테스트에서는 항상 새 데이터로 테스트하기 때문에 이 문제를 잡지 못했다. 실제 사용 환경(기존 데이터가 있는 브라우저)에서의 테스트가 중요하다.
-3. **템플릿 보일러플레이트 정리**: 프로젝트 초기에 템플릿의 기본 CSS를 정리해야 나중에 예상치 못한 스타일 충돌을 피할 수 있다.
+## Lessons Learned
 
-## 관련 커밋
-- `48ffdc4` — fix: 앱 화면 미표시 버그 수정
+### What went well
+- Unit tests caught type-level issues during the TS migration.
+- The fix was straightforward once the cause was identified.
 
-## 태그
-`데이터-마이그레이션` `localStorage` `런타임-에러` `스키마-변경` `CSS-충돌`
+### What went wrong
+- Schema migration for localStorage was not considered when adding new fields.
+- `index.css` from the Vite template was never cleaned up at project start.
+- No integration test simulated real-world conditions (existing localStorage data).
+
+### Where we got lucky
+- This was a personal project with no production users at scale.
+- The fix was a simple defaulting operation — no data was lost or corrupted.
+
+## Action Items
+
+| Action | Type | Priority | Owner | Status |
+|--------|------|----------|-------|--------|
+| Add a test case that loads v1-format localStorage data | Detect | P2 | — | TODO |
+| Consider adding a React Error Boundary for graceful degradation | Mitigate | P3 | — | TODO |
+| Clean up template boilerplate early in new projects | Prevent | P3 | — | Done |
+| Document localStorage schema versions if the format evolves further | Prevent | P3 | — | TODO |
+
+## Tags
+`data-migration` `localStorage` `runtime-error` `schema-change` `CSS-conflict` `blank-screen`
