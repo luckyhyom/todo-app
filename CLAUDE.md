@@ -29,6 +29,13 @@ React + Vite + TypeScript 기반 Todo 앱 프로젝트.
 - 작업 완료 시 날짜를 기록한다.
 - **매 커밋 시 PROGRESS.md를 반드시 업데이트한다.**
 
+### 테크니컬 리포트 (docs/technical-reports/)
+- 버그 수정, 장애 대응 등 이슈 해결 시 리포트를 작성한다.
+- `TEMPLATE.md`의 포맷을 따른다.
+- 파일명: `TR-{번호}-{간단한-설명}.md` (예: `TR-001-blank-screen-after-v2-migration.md`)
+- 번호는 순차 증가한다.
+- 리포트에는 증상, 원인 분석, 해결 방법, 배운 점을 반드시 포함한다.
+
 ## 기술 스택
 - React 19
 - Vite 8
@@ -59,6 +66,10 @@ todo-app/
 │       ├── TodoFilter.tsx     # 필터 (전체/미완료/완료)
 │       ├── SortableTodoItem.tsx # DnD 래퍼
 │       └── *.test.tsx         # 컴포넌트 단위 테스트
+├── docs/
+│   └── technical-reports/    # 이슈 해결 리포트
+│       ├── TEMPLATE.md
+│       └── TR-001-*.md
 ├── CLAUDE.md                 # 이 파일
 ├── PLAN.md                   # 구현 계획
 └── PROGRESS.md               # 진행 상황
