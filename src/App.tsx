@@ -34,6 +34,12 @@ function App() {
     setTodos((prev) => prev.filter((todo) => todo.id !== id))
   }
 
+  const editTodo = (id: number, text: string) => {
+    setTodos((prev) =>
+      prev.map((todo) => (todo.id === id ? { ...todo, text } : todo))
+    )
+  }
+
   const [filter, setFilter] = useState<FilterType>('all')
 
   const filteredTodos = todos.filter((todo) => {
@@ -47,7 +53,7 @@ function App() {
       <h1>Todo</h1>
       <TodoInput onAdd={addTodo} />
       <TodoFilter filter={filter} onFilterChange={setFilter} />
-      <TodoList todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} />
+      <TodoList todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} onEdit={editTodo} />
     </div>
   )
 }

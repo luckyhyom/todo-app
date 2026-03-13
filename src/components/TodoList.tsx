@@ -5,9 +5,10 @@ interface TodoListProps {
   todos: Todo[]
   onToggle: (id: number) => void
   onDelete: (id: number) => void
+  onEdit: (id: number, text: string) => void
 }
 
-function TodoList({ todos, onToggle, onDelete }: TodoListProps) {
+function TodoList({ todos, onToggle, onDelete, onEdit }: TodoListProps) {
   if (todos.length === 0) {
     return <p className="empty-message">할 일이 없습니다.</p>
   }
@@ -20,6 +21,7 @@ function TodoList({ todos, onToggle, onDelete }: TodoListProps) {
           todo={todo}
           onToggle={onToggle}
           onDelete={onDelete}
+          onEdit={onEdit}
         />
       ))}
     </ul>
