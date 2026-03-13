@@ -1,5 +1,5 @@
 .app {
-  max-width: 500px;
+  max-width: 600px;
   margin: 2rem auto;
   padding: 0 1rem;
   font-family: system-ui, sans-serif;
@@ -10,18 +10,35 @@
   margin-bottom: 1.5rem;
 }
 
+/* TodoInput */
 .todo-input {
   display: flex;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
+  flex-wrap: wrap;
 }
 
-.todo-input input {
+.todo-input input[type="text"] {
   flex: 1;
+  min-width: 150px;
   padding: 0.5rem 0.75rem;
   font-size: 1rem;
   border: 1px solid #ccc;
   border-radius: 4px;
+}
+
+.priority-select {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.due-date-input {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.875rem;
 }
 
 .todo-input button {
@@ -38,6 +55,7 @@
   background: #357abd;
 }
 
+/* TodoList */
 .todo-list {
   list-style: none;
   padding: 0;
@@ -45,10 +63,16 @@
 
 .todo-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  padding: 0.5rem 0;
+  padding: 0.75rem 0;
   border-bottom: 1px solid #eee;
+  gap: 0.5rem;
+}
+
+.todo-main {
+  flex: 1;
+  min-width: 0;
 }
 
 .todo-item label {
@@ -58,47 +82,110 @@
   cursor: pointer;
 }
 
-.todo-item.completed span {
+.todo-item.completed label span {
   text-decoration: line-through;
   color: #999;
 }
 
-.delete-btn {
-  background: none;
-  border: none;
-  color: #e74c3c;
-  cursor: pointer;
-  font-size: 0.875rem;
-}
-
-.delete-btn:hover {
-  text-decoration: underline;
-}
-
-.todo-filter {
+/* Meta: priority + due date */
+.todo-meta {
   display: flex;
   gap: 0.5rem;
-  margin-bottom: 1rem;
+  margin-top: 0.25rem;
+  margin-left: 1.5rem;
+  font-size: 0.75rem;
 }
 
-.todo-filter button {
-  padding: 0.25rem 0.75rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background: white;
+.priority {
+  padding: 0.125rem 0.375rem;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.priority-high {
+  background: #fde8e8;
+  color: #e74c3c;
+}
+
+.priority-medium {
+  background: #fef3cd;
+  color: #856404;
+}
+
+.priority-low {
+  background: #d4edda;
+  color: #155724;
+}
+
+.due-date {
+  padding: 0.125rem 0.375rem;
+  border-radius: 3px;
+}
+
+.due-date-overdue {
+  background: #fde8e8;
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+.due-date-soon {
+  background: #fef3cd;
+  color: #856404;
+}
+
+.due-date-normal {
+  background: #eee;
+  color: #555;
+}
+
+/* Tags */
+.todo-tags {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  margin-left: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.375rem;
+  background: #e8f0fe;
+  color: #1a56db;
+  border-radius: 3px;
+  font-size: 0.75rem;
+}
+
+.tag-remove {
+  background: none;
+  border: none;
+  color: #1a56db;
   cursor: pointer;
-  font-size: 0.875rem;
+  font-size: 0.625rem;
+  padding: 0;
+  line-height: 1;
 }
 
-.todo-filter button.active {
-  background: #4a90d9;
-  color: white;
-  border-color: #4a90d9;
+.tag-input-row {
+  margin-top: 0.25rem;
+  margin-left: 1.5rem;
 }
 
+.tag-input {
+  padding: 0.125rem 0.375rem;
+  font-size: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  width: 80px;
+}
+
+/* Actions */
 .todo-actions {
   display: flex;
   gap: 0.25rem;
+  flex-shrink: 0;
 }
 
 .edit-btn {
@@ -113,6 +200,19 @@
   text-decoration: underline;
 }
 
+.delete-btn {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.delete-btn:hover {
+  text-decoration: underline;
+}
+
+/* Edit form */
 .edit-form {
   display: flex;
   gap: 0.5rem;
@@ -143,6 +243,28 @@
 .edit-form button[type="button"] {
   background: #eee;
   color: #333;
+}
+
+/* Filter */
+.todo-filter {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.todo-filter button {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.todo-filter button.active {
+  background: #4a90d9;
+  color: white;
+  border-color: #4a90d9;
 }
 
 .empty-message {

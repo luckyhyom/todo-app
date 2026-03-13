@@ -19,7 +19,7 @@ describe('TodoInput', () => {
     await user.type(input, '새 할 일')
     await user.click(screen.getByText('추가'))
 
-    expect(onAdd).toHaveBeenCalledWith('새 할 일')
+    expect(onAdd).toHaveBeenCalledWith('새 할 일', 'medium', null)
   })
 
   it('제출 후 입력 필드가 비워진다', async () => {
@@ -45,5 +45,17 @@ describe('TodoInput', () => {
     await user.type(input, '   ')
     await user.click(screen.getByText('추가'))
     expect(onAdd).not.toHaveBeenCalled()
+  })
+
+  it('우선순위를 선택할 수 있다', async () => {
+    const onAdd = vi.fn()
+    const user = userEvent.setup()
+    render(<TodoInput onAdd={onAdd} />)
+
+    await user.type(screen.getByPlaceholderText('할 일을 입력하세요'), '긴급')
+    await user.selectOptions(screen.getByRole('combobox'), 'high')
+    await user.click(screen.getByText('추가'))
+
+    expect(onAdd).toHaveBeenCalledWith('긴급', 'high', null)
   })
 })

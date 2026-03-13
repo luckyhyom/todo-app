@@ -5,7 +5,7 @@ interface TodoListProps {
   todos: Todo[]
   onToggle: (id: number) => void
   onDelete: (id: number) => void
-  onEdit: (id: number, text: string) => void
+  onEdit: (id: number, updates: Partial<Omit<Todo, 'id'>>) => void
 }
 
 function TodoList({ todos, onToggle, onDelete, onEdit }: TodoListProps) {

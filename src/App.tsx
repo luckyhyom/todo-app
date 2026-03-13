@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import type { Todo, FilterType } from './types'
+import type { Todo, FilterType, Priority } from './types'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
 import TodoFilter from './components/TodoFilter'
@@ -15,10 +15,10 @@ function App() {
     localStorage.setItem('todos', JSON.stringify(todos))
   }, [todos])
 
-  const addTodo = (text: string) => {
+  const addTodo = (text: string, priority: Priority = 'medium', dueDate: string | null = null) => {
     setTodos((prev) => [
       ...prev,
-      { id: Date.now(), text, completed: false },
+      { id: Date.now(), text, completed: false, priority, dueDate, tags: [] },
     ])
   }
 
@@ -34,9 +34,9 @@ function App() {
     setTodos((prev) => prev.filter((todo) => todo.id !== id))
   }
 
-  const editTodo = (id: number, text: string) => {
+  const editTodo = (id: number, updates: Partial<Omit<Todo, 'id'>>) => {
     setTodos((prev) =>
-      prev.map((todo) => (todo.id === id ? { ...todo, text } : todo))
+      prev.map((todo) => (todo.id === id ? { ...todo, ...updates } : todo))
     )
   }
 
