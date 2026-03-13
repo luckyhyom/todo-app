@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react'
+import type { Todo, FilterType } from './types'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
 import TodoFilter from './components/TodoFilter'
 import './App.css'
 
 function App() {
-  const [todos, setTodos] = useState(() => {
+  const [todos, setTodos] = useState<Todo[]>(() => {
     const saved = localStorage.getItem('todos')
     return saved ? JSON.parse(saved) : []
   })
@@ -14,14 +15,14 @@ function App() {
     localStorage.setItem('todos', JSON.stringify(todos))
   }, [todos])
 
-  const addTodo = (text) => {
+  const addTodo = (text: string) => {
     setTodos((prev) => [
       ...prev,
       { id: Date.now(), text, completed: false },
     ])
   }
 
-  const toggleTodo = (id) => {
+  const toggleTodo = (id: number) => {
     setTodos((prev) =>
       prev.map((todo) =>
         todo.id === id ? { ...todo, completed: !todo.completed } : todo
@@ -29,11 +30,11 @@ function App() {
     )
   }
 
-  const deleteTodo = (id) => {
+  const deleteTodo = (id: number) => {
     setTodos((prev) => prev.filter((todo) => todo.id !== id))
   }
 
-  const [filter, setFilter] = useState('all')
+  const [filter, setFilter] = useState<FilterType>('all')
 
   const filteredTodos = todos.filter((todo) => {
     if (filter === 'active') return !todo.completed

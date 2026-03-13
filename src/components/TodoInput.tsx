@@ -1,9 +1,13 @@
-import { useState } from 'react'
+import { useState, FormEvent } from 'react'
 
-function TodoInput({ onAdd }) {
+interface TodoInputProps {
+  onAdd: (text: string) => void
+}
+
+function TodoInput({ onAdd }: TodoInputProps) {
   const [text, setText] = useState('')
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
     const trimmed = text.trim()
     if (!trimmed) return

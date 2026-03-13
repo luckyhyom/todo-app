@@ -1,6 +1,13 @@
+import type { Todo } from '../types'
 import TodoItem from './TodoItem'
 
-function TodoList({ todos, onToggle, onDelete }) {
+interface TodoListProps {
+  todos: Todo[]
+  onToggle: (id: number) => void
+  onDelete: (id: number) => void
+}
+
+function TodoList({ todos, onToggle, onDelete }: TodoListProps) {
   if (todos.length === 0) {
     return <p className="empty-message">할 일이 없습니다.</p>
   }

@@ -1,5 +1,12 @@
-function TodoFilter({ filter, onFilterChange }) {
-  const filters = [
+import type { FilterType } from '../types'
+
+interface TodoFilterProps {
+  filter: FilterType
+  onFilterChange: (filter: FilterType) => void
+}
+
+function TodoFilter({ filter, onFilterChange }: TodoFilterProps) {
+  const filters: { key: FilterType; label: string }[] = [
     { key: 'all', label: '전체' },
     { key: 'active', label: '미완료' },
     { key: 'completed', label: '완료' },
