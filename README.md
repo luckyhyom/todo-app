@@ -1,16 +1,67 @@
-# React + Vite
+# Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite 기반의 할 일 관리 앱입니다.
 
-Currently, two official plugins are available:
+## 요구 사항
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20 이상 (`.nvmrc` 참고)
 
-## React Compiler
+nvm을 사용하는 경우:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+nvm use
+```
 
-## Expanding the ESLint configuration
+## 설치
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+```
+
+## 앱 실행
+
+### 개발 서버
+
+```bash
+npm run dev
+```
+
+브라우저에서 `http://localhost:5173`으로 접속합니다.
+
+### 프로덕션 빌드
+
+```bash
+npm run build
+npm run preview
+```
+
+## 테스트
+
+### 단위 테스트 (Vitest + React Testing Library)
+
+```bash
+# 한 번 실행
+npm test
+
+# watch 모드 (파일 변경 시 자동 재실행)
+npm run test:watch
+```
+
+### E2E 테스트 (Playwright)
+
+```bash
+npm run test:e2e
+```
+
+## 린트
+
+```bash
+npm run lint
+```
+
+## 주요 기능
+
+- 할 일 추가 / 삭제
+- 완료 / 미완료 토글
+- 필터링 (전체 / 미완료 / 완료)
+- localStorage를 통한 데이터 영속성
